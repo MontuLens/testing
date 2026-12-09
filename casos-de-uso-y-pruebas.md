@@ -2,6 +2,15 @@
 
 Checklist de verificación funcional y E2E para cada vista, botón, rol y regla de negocio antes de salir a producción.
 
+## 0. Estado de verificación (cierre del MVP 1.0)
+
+- **Automático:** `pytest tests` del backend pasa (51 pruebas, incluidas las del estudio de cámaras en
+  `tests/test_camera.py` y `tests/test_camera_studio_sessions.py`). `ng build` del frontend compila.
+- **Manual en producción:** los casos marcados abajo **no están confirmados** hasta que se prueben en
+  producción. Se marcan `[x]` solo cuando se verifican.
+- **Pendiente de prueba real con celulares:** pantalla encendida durante 10 minutos en espera, y
+  desvincular (código nuevo, celulares viejos bloqueados).
+
 ---
 
 ## 1. Marketplace Público (`/`)
@@ -30,6 +39,13 @@ Checklist de verificación funcional y E2E para cada vista, botón, rol y regla 
 - [ ] **Crear referencia:** Exige `referencia` única, `medidas`, `precioCop`, 3 categorías y al menos 1 variante de color.
 - [ ] **Permisos `stocktaker` vs `admin`:** `stocktaker` no puede cambiar `precioCop` ni eliminar referencias; `admin` sí (bloqueado `409` si está en cotización activa).
 - [ ] **Estudio QR:** `POST /api/camera/sessions` genera QR; hasta **3 celulares** se conectan a `/ws/{session_id}` recibiendo ángulos `1. detalle → 2. frontal → 3. lateral`.
+- [x] **Automático - una sesión por usuario:** pedir `POST /api/camera/sessions` dos veces devuelve el mismo `sessionId`; otro usuario recibe uno distinto. (`test_recharging_reuses_the_same_studio_session`)
+- [x] **Automático - ángulo por celular:** dos celulares distintos reciben ángulos distintos; un celular que se reconecta conserva su ángulo. (`test_each_phone_gets_its_own_angle_and_keeps_it_on_reconnect`)
+- [x] **Automático - desvincular cambia el código:** el panel recibe `session_rotated` con un `sessionId` nuevo; los celulares viejos reciben `session_ended` y no pueden volver a entrar. (`test_disconnecting_rotates_the_code_and_old_phones_cannot_come_back`)
+- [x] **Automático - cierre de sesión:** `POST /api/auth/logout` termina el estudio y los celulares reciben `session_ended`. (`test_logout_ends_the_studio_and_disconnects_phones`)
+- [ ] **Manual - pantalla encendida:** un celular vinculado en espera durante 10 minutos no se apaga (con Wake Lock, o con el respaldo de video tras un toque).
+- [ ] **Manual - recarga del inventario:** recargar la página mantiene el QR y los celulares conectados (`0/3` → `2/3` sin escanear otra vez).
+- [ ] **Manual - desvincular en celular real:** el botón **Desvincular cámaras** genera un QR nuevo, y el celular viejo muestra "Sesión cerrada".
 - [ ] **Captura y edición de fotos:** Botón *"Capturar fotos"* dispara los celulares; en edición solo permite **eliminar** fotos o **capturar** nuevas.
 
 ## 5. Bandeja de Cotizaciones (`/panel/cotizaciones`, `/panel/cotizaciones/:id`)
