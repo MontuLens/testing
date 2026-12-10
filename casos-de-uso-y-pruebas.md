@@ -43,9 +43,13 @@ Checklist de verificación funcional y E2E para cada vista, botón, rol y regla 
 - [x] **Automático - ángulo por celular:** dos celulares distintos reciben ángulos distintos; un celular que se reconecta conserva su ángulo. (`test_each_phone_gets_its_own_angle_and_keeps_it_on_reconnect`)
 - [x] **Automático - desvincular cambia el código:** el panel recibe `session_rotated` con un `sessionId` nuevo; los celulares viejos reciben `session_ended` y no pueden volver a entrar. (`test_disconnecting_rotates_the_code_and_old_phones_cannot_come_back`)
 - [x] **Automático - cierre de sesión:** `POST /api/auth/logout` termina el estudio y los celulares reciben `session_ended`. (`test_logout_ends_the_studio_and_disconnects_phones`)
-- [ ] **Manual - pantalla encendida:** un celular vinculado en espera durante 10 minutos no se apaga (con Wake Lock, o con el respaldo de video tras un toque).
-- [ ] **Manual - recarga del inventario:** recargar la página mantiene el QR y los celulares conectados (`0/3` → `2/3` sin escanear otra vez).
-- [ ] **Manual - desvincular en celular real:** el botón **Desvincular cámaras** genera un QR nuevo, y el celular viejo muestra "Sesión cerrada".
+- [x] **Manual - pantalla encendida (Android):** un celular vinculado en espera con bloqueo de pantalla a 15 segundos no se apaga, ni en modo cámara ni en espera.
+- [ ] **Manual - pantalla encendida (iPhone):** pendiente de prueba con el ajuste de 15 segundos.
+- [x] **Manual - recarga del inventario:** recargar la página mantiene el QR y los celulares conectados (`0/3` → `2/3` sin escanear otra vez).
+- [x] **Manual - desvincular en celular real (Android):** el botón **Desvincular cámaras** genera un QR nuevo, el celular viejo queda bloqueado y el QR nuevo entra.
+- [x] **Manual - cerrar sesión (Android):** al cerrar sesión en el panel, el celular muestra "Sesión cerrada" y no se reconecta solo.
+- [x] **Manual - reemplazo de fotos sin recargar (Android):** al eliminar fotos y capturar nuevas, el panel y "ver fotos" muestran la foto nueva sin recargar.
+- [ ] **Manual - desvincular y cerrar sesión (iPhone):** pendiente de prueba.
 - [ ] **Captura y edición de fotos:** Botón *"Capturar fotos"* dispara los celulares; en edición solo permite **eliminar** fotos o **capturar** nuevas.
 
 ## 5. Bandeja de Cotizaciones (`/panel/cotizaciones`, `/panel/cotizaciones/:id`)
